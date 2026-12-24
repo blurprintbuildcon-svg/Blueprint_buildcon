@@ -13,16 +13,16 @@ const heroVideos = [
     highlight: 'and Commercial Spaces',
   },
   {
-    src: '/construction.mp4',
-    label: 'Turnkey Construction Projects',
-    prefix: 'Turnkey',
-    highlight: 'Construction Projects',
+    src: '/School%20Construction.mp4',
+    label: 'Schools and Colleges',
+    prefix: 'Schools',
+    highlight: 'and Colleges',
   },
   {
-    src: '/school_construction.mp4',
-    label: 'Institutional & School Spaces',
-    prefix: 'Institutional',
-    highlight: '& School Spaces',
+    src: '/Hospital.mp4',
+    label: 'Hospital & Healthcare Spaces',
+    prefix: 'Hospital',
+    highlight: '& Healthcare Spaces',
   },
 ];
 

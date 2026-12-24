@@ -11,6 +11,8 @@ type PageHeroProps = {
   imageAlt: string;
   compact?: boolean;
   fullHeight?: boolean;
+  disableParallax?: boolean;
+  imagePosition?: string;
   ctaText?: string;
   ctaHref?: string;
 };
@@ -23,6 +25,8 @@ export default function PageHero({
   imageAlt,
   compact = false,
   fullHeight = false,
+  disableParallax = false,
+  imagePosition = 'object-center',
   ctaText,
   ctaHref,
 }: PageHeroProps) {
@@ -35,6 +39,10 @@ export default function PageHero({
     const updateParallax = () => {
       frameId = 0;
       if (!heroRef.current || !imageRef.current) return;
+      if (imageRef.current.dataset.parallax === 'false') {
+        imageRef.current.style.transform = 'none';
+        return;
+      }
 
       const heroTop = heroRef.current.getBoundingClientRect().top;
       const distanceScrolled = Math.max(0, -heroTop);
@@ -59,50 +67,50 @@ export default function PageHero({
       ref={heroRef}
       className={`relative isolate flex items-end overflow-hidden bg-brand-navy text-white ${
         compact
-          ? 'min-h-[280px] md:min-h-[320px] lg:min-h-[360px] pt-24 pb-8 md:pt-28 md:pb-12'
+          ? 'min-h-[280px] md:min-h-[340px] lg:min-h-[380px] pt-24 pb-8 md:pt-28 md:pb-12'
           : fullHeight
           ? 'min-h-screen pt-36 sm:pt-44 pb-20 sm:pb-28 lg:pb-32'
           : 'min-h-140 lg:min-h-170 pt-32 pb-20 lg:pb-28'
-      }`}
+        }`}
     >
       <img
         ref={imageRef}
         src={image}
         alt={imageAlt}
-        className="absolute inset-0 -z-20 h-full w-full scale-110 object-cover will-change-transform"
+        data-parallax={disableParallax ? 'false' : 'true'}
+        className={`absolute inset-0 -z-20 h-full w-full object-cover ${imagePosition} ${
+          disableParallax ? '' : 'scale-110 will-change-transform'
+        }`}
       />
       <div className="container mx-auto w-full px-4 md:px-6">
         <div className={`${compact ? 'max-w-2xl' : fullHeight ? 'max-w-4xl' : 'max-w-3xl'} drop-shadow-[0_4px_20px_rgba(0,0,0,0.95)]`}>
           <p
-            className={`font-bold uppercase tracking-[0.25em] text-[#38bdf8] drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)] ${
-              compact
-                ? 'mb-2 text-xs md:text-sm'
-                : fullHeight
+            className={`font-bold uppercase tracking-[0.25em] text-[#38bdf8] drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)] ${compact
+              ? 'mb-2 text-xs md:text-sm'
+              : fullHeight
                 ? 'mb-5 text-sm sm:text-base tracking-[0.28em]'
                 : 'mb-5 text-sm tracking-[0.28em]'
-            }`}
+              }`}
           >
             {eyebrow}
           </p>
           <h1
-            className={`font-black tracking-tight text-white drop-shadow-[0_4px_16px_rgba(0,0,0,0.9)] ${
-              compact
-                ? 'text-3xl md:text-5xl leading-[1.05]'
-                : fullHeight
+            className={`font-black tracking-tight text-white drop-shadow-[0_4px_16px_rgba(0,0,0,0.9)] ${compact
+              ? 'text-3xl md:text-5xl leading-[1.05]'
+              : fullHeight
                 ? 'text-5xl sm:text-6xl md:text-7xl lg:text-[76px] leading-[1.04] max-w-4xl'
                 : 'text-5xl md:text-7xl leading-[0.98]'
-            }`}
+              }`}
           >
             {title}
           </h1>
           <p
-            className={`leading-relaxed text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.9)] ${
-              compact
-                ? 'mt-3 text-sm md:text-base max-w-lg'
-                : fullHeight
+            className={`leading-relaxed text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.9)] ${compact
+              ? 'mt-3 text-sm md:text-base max-w-lg'
+              : fullHeight
                 ? 'mt-7 text-lg sm:text-xl lg:text-2xl max-w-3xl'
                 : 'mt-7 text-base md:text-lg max-w-xl'
-            }`}
+              }`}
           >
             {description}
           </p>

@@ -12,7 +12,6 @@ import {
   SlidersHorizontal,
   Sparkles,
   CheckCircle2,
-  ArrowRight,
 } from 'lucide-react';
 
 const benefitCardVariants: Variants = {
@@ -304,16 +303,12 @@ export default function WhyChooseUs() {
                 </p>
               </div>
 
-              {/* Card Footer: Distinct Colorful Pill Tag & Sliding Interactive Arrow */}
-              <div className="relative z-10 mt-6 pt-3.5 border-t border-slate-100 flex items-center justify-between">
+              {/* Card Footer: Distinct Colorful Pill Tag */}
+              <div className="relative z-10 mt-6 pt-3.5 border-t border-slate-100 flex items-center">
                 <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold tracking-wide border ${benefit.color.badge} shadow-2xs`}>
                   <span className={`w-1.5 h-1.5 rounded-full ${benefit.color.dot} animate-pulse`} />
                   <span>{benefit.tag}</span>
                 </span>
-                
-                <div className={`flex items-center gap-1 text-xs font-bold text-slate-400 ${benefit.color.hoverArrow} transition-colors duration-200`}>
-                  <ArrowRight size={15} className="transform transition-transform duration-300 group-hover:translate-x-1.5" />
-                </div>
               </div>
             </motion.div>
           ))}
