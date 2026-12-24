@@ -16,6 +16,7 @@ import {
   Sparkles,
   ArrowRight,
   Loader2,
+  Hash,
   Check,
 } from 'lucide-react';
 import { CityDetail } from '@/data/cityData';
@@ -31,6 +32,7 @@ export default function CityHero({ city, selectedLocality = '' }: CityHeroProps)
   const [formData, setFormData] = useState({
     name: '',
     phone: '',
+    pincode: '',
     location: selectedLocality || city.name,
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -56,6 +58,10 @@ export default function CityHero({ city, selectedLocality = '' }: CityHeroProps)
       setErrorMessage('Please enter a valid 10-digit mobile number');
       return;
     }
+    if (!/^\d{6}$/.test(formData.pincode.trim())) {
+      setErrorMessage('Please enter a valid 6-digit pincode');
+      return;
+    }
 
     setIsSubmitting(true);
 
@@ -63,6 +69,7 @@ export default function CityHero({ city, selectedLocality = '' }: CityHeroProps)
       const payload = {
         name: formData.name.trim(),
         phone: formData.phone.trim(),
+        pincode: formData.pincode.trim(),
         location: `${formData.location}, ${city.name}`,
         projectType: 'Turnkey Residential / Villa Construction',
         propertyStatus: 'Plot Owned / Exploring Construction',
@@ -91,7 +98,7 @@ export default function CityHero({ city, selectedLocality = '' }: CityHeroProps)
   };
 
   const handleWhatsAppChat = () => {
-    const text = `Hi BluePrint BuildCon! I am interested in building a home in ${city.name} (${formData.location || city.name}). Please share cost estimation and consultation details. Name: ${formData.name || 'Client'}, Phone: ${formData.phone || 'N/A'}`;
+    const text = `Hi BluePrint BuildCon! I am interested in building a home in ${city.name} (${formData.location || city.name}${formData.pincode ? `, Pincode: ${formData.pincode}` : ''}). Please share cost estimation and consultation details. Name: ${formData.name || 'Client'}, Phone: ${formData.phone || 'N/A'}`;
     openEnquiryWhatsApp(text);
   };
 
@@ -266,7 +273,7 @@ export default function CityHero({ city, selectedLocality = '' }: CityHeroProps)
                       type="button"
                       onClick={() => {
                         setIsSuccess(false);
-                        setFormData({ name: '', phone: '', location: city.name });
+                        setFormData({ name: '', phone: '', pincode: '', location: city.name });
                       }}
                       className="text-xs text-slate-500 hover:text-slate-800 underline underline-offset-2 cursor-pointer pt-1"
                     >
@@ -357,6 +364,34 @@ export default function CityHero({ city, selectedLocality = '' }: CityHeroProps)
                           <path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" />
                         </svg>
                       </div>
+                    </div>
+                  </div>
+
+                  {/* Input: Pincode* */}
+                  <div>
+                    <label htmlFor="client-pincode" className="block text-xs font-semibold text-slate-600 mb-1">
+                      Pincode*
+                    </label>
+                    <div className="relative">
+                      <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                        <Hash size={18} />
+                      </div>
+                      <input
+                        id="client-pincode"
+                        type="text"
+                        inputMode="numeric"
+                        pattern="[0-9]{6}"
+                        maxLength={6}
+                        required
+                        placeholder="6-digit Pincode"
+                        title="Enter a valid 6-digit pincode"
+                        value={formData.pincode}
+                        onChange={(e) => {
+                          const val = e.target.value.replace(/\D/g, '').slice(0, 6);
+                          setFormData({ ...formData, pincode: val });
+                        }}
+                        className="w-full pl-10 pr-4 py-3.5 rounded-xl border border-slate-300/90 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0042EC]/30 focus:border-[#0042EC] text-sm sm:text-base font-medium transition-all bg-slate-50/70 hover:bg-white"
+                      />
                     </div>
                   </div>
 

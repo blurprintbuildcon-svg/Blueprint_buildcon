@@ -325,7 +325,7 @@ export default function ConstructionJourneySection({
                 <div className="mt-2 rounded-xl bg-slate-950 p-2 border border-slate-800">
                   <div className="relative h-14 rounded-lg overflow-hidden mb-1.5 bg-slate-800">
                     <Image
-                      src="https://images.unsplash.com/photo-1541888946425-d0fbb18615f8?auto=format&fit=crop&w=400&q=80"
+                      src="/Civil%20Construction.jpg"
                       alt="Construction site flooring progress"
                       fill
                       unoptimized
